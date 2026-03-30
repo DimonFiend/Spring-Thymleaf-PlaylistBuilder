@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+
+<div class="modal fade" id="newPlaylistModal"
+     data-bs-backdrop="static" data-bs-keyboard="false"
+     tabindex="-1" aria-labelledby="newPlaylistModalLabel"
+     aria-hidden="true" th:fragment="newPlaylistModal">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content bg-dark text-light">
+            <form th:action="@{/Playlist/create}" method="post">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="newPlaylistModalLabel">Create Playlist</h5>
+                    <button
+                            type="button"
+                            class="btn-close btn-close-white"
+                            data-bs-dismiss="modal"
+                            aria-label="Close"
+                    ></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label for="playlistName" class="form-label">Name</label>
+                        <input
+                                type="text"
+                                id="playlistName"
+                                name="name"
+                                class="form-control"
+                                placeholder="Playlist name"
+                                required
+                        />
+                    </div>
+                    <div class="form-check form-switch mb-3">
+                        <input
+                                class="form-check-input"
+                                type="checkbox"
+                                role="switch"
+                                id="playlistPublic"
+                                name="share"
+                        />
+                        <label class="form-check-label" for="playlistPublic">Public</label>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-success">Create</button>
+                    <button
+                            type="button"
+                            class="btn btn-secondary"
+                            data-bs-dismiss="modal"
+                    >Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

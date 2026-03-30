@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head></head>
+
+<body>
+    <div th:fragment="toastFragment">
+        <div class="position-fixed bottom-0 end-0 mb-5 p-3 z-3" style="z-index: 11" th:if="${toast != null and toast.show}">
+            <div id="liveToast" class="toast" role="alert" data-bs-autohide="true" data-bs-delay="3000">
+                <div class="toast-header">
+                    <strong class="me-auto">Notification</strong>
+                    <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+                </div>
+                <div class="toast-body" th:text="${toast.message}"></div>
+            </div>
+
+            <script th:inline="javascript">
+                document.addEventListener('DOMContentLoaded', function () {
+                    let toastElement = document.getElementById('liveToast');
+                    if (toastElement) {
+                        let toast = new bootstrap.Toast(toastElement);
+                        toast.show();
+                    }
+                });
+            </script>
+        </div>
+    </div>
+</body>
+
+</html>

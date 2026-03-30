@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <title>Shop</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+</head>
+
+<body data-bs-theme="dark">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-auto p-0">
+                <div th:replace="~{fragments/sidebar :: sidebar}"></div>
+            </div>
+
+            <div th:if="${error}" class="alert alert-danger" th:text="${error}"></div>
+
+            <div class="col">
+                <div class="container mt-4 pb-5">
+                    <div class="row align-items-center mb-4">
+                        <div class="col text-center">
+                            <h1>Shop</h1>
+                            <small class="text-danger" th:text="${shopError}"></small>
+                        </div>
+                        <div class="col-auto">
+                            <button class="btn btn-warning ms-auto" type="button" data-bs-toggle="offcanvas"
+                                data-bs-target="#cartOffcanvas">
+                                <i class="bi bi-cart4"></i> Cart (<span th:text="${cart.numOfItems()}">0</span>)
+                            </button>
+                        </div>
+                    </div>
+
+                    <form th:action="@{/Shop}" method="get" class="mb-4">
+                        <div class="row g-2 align-items-end">
+                            <div class="col-1">
+                                <h5>Filter by: </h5>
+                            </div>
+                            <div class="col-md-4">
+                                <select name="filterCategory" class="form-select" onchange="this.form.submit()">
+                                    <option value="">All Categories</option>
+                                    <option th:each="cat : ${categories}" th:value="${cat}" th:text="${cat}"
+                                        th:selected="${cat == selectedCategory}">
+                                    </option>
+                                </select>
+                            </div>
+
+                            <div class="col-md-4">
+                                <select name="filterAuthor" class="form-select" onchange="this.form.submit()">
+                                    <option value="">All Authors</option>
+                                    <option th:each="author : ${authors}" th:value="${author}" th:text="${author}"
+                                        th:selected="${author == selectedAuthor}">
+                                    </option>
+                                </select>
+                            </div>
+                        </div>
+                    </form>
+
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>Song</th>
+                                <th>Author</th>
+                                <th>Category</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="file : ${files}" th:if="${file.showInShop}">
+                                <td th:text="${file.songName}"></td>
+                                <td th:text="${file.songAuthor}"></td>
+                                <td th:text="${file.category.name}"></td>
+                                <td>
+                                    <form th:action="@{/Shop/cart/add/{id}(id=${file.id})}" method="post"
+                                        style="display:inline;" th:if="${!purchasedIds.contains(file.id)}">
+                                        <button type="submit" class="btn btn-sm btn-outline-success bg-info">
+                                            <i class="bi bi-bookmark-plus-fill"></i> Add to cart
+                                        </button>
+                                    </form>
+                                    <button type="button" class="btn btn-outline-info play-track-btn"
+                                        th:data-url="@{'/Shop/audio/' + ${file.filename}}"
+                                        th:data-title="${file.songName} + ' — ' + ${file.songAuthor}">
+                                        <i class="bi bi-play-fill"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        <div th:replace="~{fragments/toast :: toastFragment}"></div>
+    </div>
+
+    <div class="offcanvas offcanvas-end text-bg-dark" tabindex="-1" id="cartOffcanvas">
+        <div class="offcanvas-header">
+            <h5 class="offcanvas-title">Shopping Cart</h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button>
+        </div>
+        <div class="offcanvas-body">
+            <div th:if="${#lists.isEmpty(cart.items)}">
+                <p>Your cart is empty.</p>
+            </div>
+            <ul class="list-group" th:if="${!#lists.isEmpty(cart.items)}">
+                <li class="list-group-item d-flex justify-content-between align-items-center bg-secondary text-white mb-2"
+                    th:each="item : ${cart.items}">
+                    <span>
+                        <strong th:text="${item.filename}"></strong>
+                        <small class="d-block" th:text="${item.category.name}"></small>
+                    </span>
+                    <form th:action="@{/Shop/cart/remove/{id}(id=${item.id})}" method="post">
+                        <button class="btn btn-sm btn-danger" type="submit">
+                            <i class="bi bi-x-circle"></i>
+                        </button>
+                    </form>
+                </li>
+            </ul>
+
+            <form th:action="@{/Shop/purchase}" method="post" th:if="${!#lists.isEmpty(cart.items)}">
+                <button class="btn btn-success w-100 mt-3" type="submit">
+                    <i class="bi bi-bag-check"></i> Purchase All
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <div th:replace="~{fragments/player :: audioPlayer}"></div>
+
+    <script src="/js/player.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

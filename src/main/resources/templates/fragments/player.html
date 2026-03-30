@@ -1,0 +1,41 @@
+<div th:fragment="audioPlayer" id="audioPlayer"
+        class="fixed-bottom bg-dark text-light border-top d-flex align-items-center px-3 z-2">
+
+    <div class="container">
+        <div class="row g-0 w-100 align-items-center">
+            <div class="col-auto me-4">
+                <strong class="playlist-title">Player</strong><br/>
+                <small class="current-song-title text-secondary">—</small>
+            </div>
+            <div class="col d-flex align-items-center">
+                <div class="btn-group me-3">
+                    <button class="btn btn-secondary btn-sm prev-btn" disabled>
+                        <i class="bi bi-skip-backward-fill"></i>
+                    </button>
+                    <button class="btn btn-primary btn-sm play-pause-btn" disabled>
+                        <i class="bi bi-play-fill"></i>
+                    </button>
+                    <button class="btn btn-secondary btn-sm next-btn" disabled>
+                        <i class="bi bi-skip-forward-fill"></i>
+                    </button>
+                </div>
+                <input
+                        type="range"
+                        class="form-range progress-range flex-grow-1"
+                        value="0" min="0" max="100" disabled
+                />
+                <div class="ms-2 small text-muted current-time">0:00</div>
+                <button class="btn btn-secondary btn-sm ms-3 volume-btn">
+                    <i class="bi bi-volume-up volume-icon"></i>
+                </button>
+                <input
+                        type="range"
+                        class="form-range volume-range ms-2"
+                        style="width: 80px;"
+                        value="1" min="0" max="1" step="0.1"
+                />
+                <audio class="d-none"></audio>
+            </div>
+        </div>
+    </div>
+</div>
